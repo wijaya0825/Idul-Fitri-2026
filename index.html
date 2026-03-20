@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Selamat Hari Raya Idul Fitri 1446 H</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cinzel+Decorative:wght@400;700&family=Raleway:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #F0D080;
+    --gold-dark: #8B6914;
+    --green-deep: #0D3B2E;
+    --green-mid: #1A5C44;
+    --green-light: #2E8B57;
+    --cream: #F5EDD6;
+    --cream-dark: #E8D5A3;
+    --white: #FEFDF8;
+    --shadow: rgba(0,0,0,0.4);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Raleway', sans-serif;
+    background: var(--green-deep);
+    color: var(--cream);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ===== DECORATIVE ELEMENTS ===== */
+  .stars-bg {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .star {
+    position: absolute;
+    width: 2px; height: 2px;
+    background: var(--gold-light);
+    border-radius: 50%;
+    animation: twinkle var(--dur) ease-in-out infinite;
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.2; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.5); }
+  }
+
+  /* ===== PAGES ===== */
+  .page {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    transition: opacity 0.8s ease, transform 0.8s ease;
+    padding: 20px;
+  }
+  .page.hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(30px);
+  }
+
+  /* ===== PAGE 1: MASUK ===== */
+  #page-masuk {
+    background: radial-gradient(ellipse at center, #1A5C44 0%, #0D3B2E 60%, #061A14 100%);
+  }
+
+  .lantern-row {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 30px;
+    animation: sway 3s ease-in-out infinite alternate;
+  }
+  @keyframes sway {
+    from { transform: rotate(-3deg); }
+    to { transform: rotate(3deg); }
+  }
+
+  .lantern {
+    width: 30px; height: 45px;
+    background: linear-gradient(180deg, var(--gold) 0%, #FF8C00 50%, var(--gold-dark) 100%);
+    border-radius: 5px 5px 8px 8px;
+    position: relative;
+    box-shadow: 0 0 20px rgba(255, 165, 0, 0.6), inset 0 0 10px rgba(255,255,255,0.2);
+  }
+  .lantern::before {
+    content: '';
+    position: absolute;
+    top: -8px; left: 50%; transform: translateX(-50%);
+    width: 12px; height: 8px;
+    background: var(--gold-dark);
+    border-radius: 2px 2px 0 0;
+  }
+  .lantern::after {
+    content: '';
+    position: absolute;
+    bottom: -6px; left: 50%; transform: translateX(-50%);
+    width: 2px; height: 10px;
+    background: var(--gold-dark);
+  }
+
+  .arabic-title {
+    font-family: 'Amiri', serif;
+    font-size: clamp(2rem, 6vw, 4rem);
+    color: var(--gold);
+    text-align: center;
+    line-height: 1.4;
+    text-shadow: 0 0 30px rgba(201, 168, 76, 0.5);
+    margin-bottom: 10px;
+  }
+
+  .main-title {
+    font-family: 'Cinzel Decorative', cursive;
+    font-size: clamp(1.2rem, 3.5vw, 2.2rem);
+    color: var(--cream);
+    text-align: center;
+    letter-spacing: 0.05em;
+    margin-bottom: 5px;
+  }
+
+  .sub-title {
+    font-size: clamp(0.8rem, 2vw, 1rem);
+    color: var(--gold-light);
+    text-align: center;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 40px;
+    opacity: 0.8;
+  }
+
+  .ornament-line {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 20px 0;
+    width: 100%;
+    max-width: 400px;
+  }
+  .ornament-line::before, .ornament-line::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+  .diamond {
+    width: 8px; height: 8px;
+    background: var(--gold);
+    transform: rotate(45deg);
+  }
+
+  .btn-masuk {
+    background: linear-gradient(135deg, var(--gold-dark), var(--gold), var(--gold-light), var(--gold));
+    background-size: 200% 200%;
+    color: var(--green-deep);
+    border: none;
+    padding: 16px 50px;
+    font-family: 'Cinzel Decorative', cursive;
+    font-size: 0.9rem;
+    letter-spacing: 0.15em;
+    cursor: pointer;
+    border-radius: 2px;
+    position: relative;
+    overflow: hidden;
+    animation: gradShift 3s ease infinite;
+    box-shadow: 0 4px 20px rgba(201, 168, 76, 0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn-masuk:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(201, 168, 76, 0.6);
+  }
+  .btn-masuk::before {
+    content: '';
+    position: absolute;
+    top: 2px; left: 2px; right: 2px; bottom: 2px;
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 1px;
+    pointer-events: none;
+  }
+  @keyframes gradShift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  /* ===== PAGE 2: DEPAN ===== */
+  #page-depan {
+    background: radial-gradient(ellipse at 30% 20%, #1A5C44 0%, #0D3B2E 50%, #061A14 100%);
+    overflow-y: auto;
+  }
+
+  .mosque-silhouette {
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto 20px;
+    position: relative;
+  }
+
+  .mosque-svg {
+    width: 100%;
+    opacity: 0.25;
+    filter: drop-shadow(0 0 20px rgba(201,168,76,0.3));
+  }
+
+  .depan-content {
+    text-align: center;
+    max-width: 600px;
+    z-index: 2;
+    position: relative;
+  }
+
+  .hijri-year {
+    font-family: 'Amiri', serif;
+    font-size: clamp(1rem, 3vw, 1.4rem);
+    color: var(--gold-light);
+    letter-spacing: 0.1em;
+    margin-bottom: 15px;
+  }
+
+  .greeting-arabic {
+    font-family: 'Amiri', serif;
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    color: var(--gold);
+    text-align: center;
+    line-height: 1.6;
+    text-shadow: 0 0 40px rgba(201,168,76,0.4);
+    margin-bottom: 5px;
+  }
+
+  .greeting-latin {
+    font-family: 'Cinzel Decorative', cursive;
+    font-size: clamp(0.9rem, 2.5vw, 1.4rem);
+    color: var(--cream);
+    margin-bottom: 5px;
+  }
+
+  .depan-desc {
+    font-size: clamp(0.75rem, 1.8vw, 0.9rem);
+    color: var(--cream-dark);
+    line-height: 1.8;
+    max-width: 480px;
+    margin: 15px auto 30px;
+    opacity: 0.85;
+    font-style: italic;
+  }
+
+  .btn-kirim-ucapan {
+    background: transparent;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    padding: 14px 40px;
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-kirim-ucapan::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: var(--gold);
+    transition: left 0.3s;
+    z-index: -1;
+  }
+  .btn-kirim-ucapan:hover {
+    color: var(--green-deep);
+  }
+  .btn-kirim-ucapan:hover::before {
+    left: 0;
+  }
+
+  /* ===== PAGE 3: UCAPAN ===== */
+  #page-ucapan {
+    background: radial-gradient(ellipse at 70% 80%, #1A5C44 0%, #0D3B2E 50%, #061A14 100%);
+    overflow-y: auto;
+    justify-content: flex-start;
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+
+  .ucapan-container {
+    width: 100%;
+    max-width: 560px;
+    background: rgba(13, 59, 46, 0.6);
+    border: 1px solid rgba(201, 168, 76, 0.3);
+    backdrop-filter: blur(10px);
+    padding: 40px 35px;
+    position: relative;
+  }
+
+  .ucapan-container::before, .ucapan-container::after {
+    content: '✦';
+    position: absolute;
+    color: var(--gold);
+    font-size: 1.2rem;
+    opacity: 0.6;
+  }
+  .ucapan-container::before { top: 12px; left: 12px; }
+  .ucapan-container::after { bottom: 12px; right: 12px; }
+
+  .form-title {
+    font-family: 'Cinzel Decorative', cursive;
+    font-size: clamp(0.9rem, 2vw, 1.1rem);
+    color: var(--gold);
+    text-align: center;
+    margin-bottom: 8px;
+    letter-spacing: 0.05em;
+  }
+
+  .form-sub {
+    font-family: 'Amiri', serif;
+    font-size: 1.2rem;
+    color: var(--cream-dark);
+    text-align: center;
+    margin-bottom: 25px;
+    opacity: 0.8;
+  }
+
+  /* Info nomor penerima */
+  .wa-fixed-number {
+    background: rgba(201, 168, 76, 0.1);
+    border: 1px solid rgba(201, 168, 76, 0.4);
+    border-radius: 2px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .wa-fixed-number .wa-icon-sm {
+    width: 18px; height: 18px;
+    fill: var(--gold);
+    flex-shrink: 0;
+  }
+  .wa-fixed-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    display: block;
+    margin-bottom: 2px;
+  }
+  .wa-fixed-value {
+    font-size: 0.95rem;
+    color: var(--cream);
+    font-weight: 600;
+    letter-spacing: 0.05em;
+  }
+
+  .form-group {
+    margin-bottom: 20px;
+  }
+
+  .form-group label {
+    display: block;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 8px;
+  }
+
+  .form-group input,
+  .form-group textarea {
+    width: 100%;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(201, 168, 76, 0.25);
+    color: var(--cream);
+    padding: 12px 16px;
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.3s, background 0.3s;
+    resize: none;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus {
+    border-color: var(--gold);
+    background: rgba(255,255,255,0.08);
+  }
+  .form-group input::placeholder,
+  .form-group textarea::placeholder {
+    color: rgba(245, 237, 214, 0.35);
+  }
+
+  .form-group textarea { min-height: 120px; }
+
+  .btn-send {
+    width: 100%;
+    background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+    color: var(--green-deep);
+    border: none;
+    padding: 16px;
+    font-family: 'Cinzel Decorative', cursive;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    transition: opacity 0.3s, transform 0.2s;
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+  .btn-send:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+  }
+
+  .wa-icon {
+    width: 20px; height: 20px;
+    fill: var(--green-deep);
+  }
+
+  .back-btn {
+    background: transparent;
+    border: none;
+    color: var(--gold-light);
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: pointer;
+    margin-top: 20px;
+    opacity: 0.7;
+    transition: opacity 0.3s;
+    display: block;
+    text-align: center;
+  }
+  .back-btn:hover { opacity: 1; }
+
+  /* ===== CORNER ORNAMENTS ===== */
+  .corner-ornament {
+    position: fixed;
+    width: 80px; height: 80px;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.3;
+  }
+  .corner-ornament svg { width: 100%; height: 100%; }
+  .co-tl { top: 10px; left: 10px; }
+  .co-tr { top: 10px; right: 10px; transform: scaleX(-1); }
+  .co-bl { bottom: 10px; left: 10px; transform: scaleY(-1); }
+  .co-br { bottom: 10px; right: 10px; transform: scale(-1); }
+
+  /* ===== PARTICLE ANIMATION ===== */
+  .particle {
+    position: fixed;
+    pointer-events: none;
+    z-index: 0;
+    border-radius: 50%;
+    animation: floatUp var(--dur2) ease-in-out infinite;
+    opacity: 0;
+  }
+  @keyframes floatUp {
+    0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.6; }
+    90% { opacity: 0.3; }
+    100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+  }
+
+  /* ===== MUSIC PLAYER BUTTON ===== */
+  #music-btn {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 100;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    border: 1px solid rgba(201, 168, 76, 0.6);
+    background: rgba(13, 59, 46, 0.85);
+    backdrop-filter: blur(8px);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: border-color 0.3s, box-shadow 0.3s, transform 0.2s;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+  }
+  #music-btn:hover {
+    border-color: var(--gold);
+    box-shadow: 0 0 18px rgba(201, 168, 76, 0.45);
+    transform: scale(1.07);
+  }
+  #music-btn.playing {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 0 rgba(201, 168, 76, 0.5);
+    animation: musicPulse 2s ease-out infinite;
+  }
+  @keyframes musicPulse {
+    0%   { box-shadow: 0 0 0 0 rgba(201, 168, 76, 0.5); }
+    70%  { box-shadow: 0 0 0 10px rgba(201, 168, 76, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(201, 168, 76, 0); }
+  }
+
+  /* Music note icon inside button */
+  #music-btn svg {
+    width: 22px;
+    height: 22px;
+    fill: var(--gold);
+    transition: opacity 0.2s;
+  }
+
+  /* Spinning note when playing */
+  #music-btn.playing .icon-note {
+    animation: spinNote 3s linear infinite;
+    transform-origin: center;
+  }
+  @keyframes spinNote {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+
+  /* Label tooltip */
+  #music-label {
+    position: fixed;
+    bottom: 84px;
+    right: 24px;
+    z-index: 100;
+    background: rgba(13, 59, 46, 0.92);
+    border: 1px solid rgba(201, 168, 76, 0.4);
+    color: var(--gold-light);
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 5px 10px;
+    border-radius: 2px;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 0.3s, transform 0.3s;
+  }
+  #music-btn:hover ~ #music-label,
+  #music-btn:focus ~ #music-label {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Audio loading indicator */
+  .audio-loading {
+    position: fixed;
+    bottom: 90px;
+    right: 24px;
+    font-size: 0.6rem;
+    color: var(--gold-light);
+    background: rgba(13, 59, 46, 0.8);
+    padding: 3px 8px;
+    border-radius: 12px;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s;
+    white-space: nowrap;
+    z-index: 99;
+  }
+  .audio-loading.show {
+    opacity: 1;
+  }
+
+  /* responsive */
+  @media (max-width: 480px) {
+    .ucapan-container { padding: 30px 20px; }
+    .lantern-row { gap: 15px; }
+    #music-btn { bottom: 16px; right: 16px; width: 46px; height: 46px; }
+    #music-label { bottom: 70px; right: 16px; }
+    .audio-loading { bottom: 76px; right: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Stars Background -->
+<div class="stars-bg" id="starsContainer"></div>
+
+<!-- Corner Ornaments -->
+<div class="corner-ornament co-tl">
+  <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M5 5 L5 40 M5 5 L40 5" stroke="#C9A84C" stroke-width="2"/>
+    <path d="M5 5 Q30 5 30 30" stroke="#C9A84C" stroke-width="1" stroke-dasharray="3,3"/>
+    <circle cx="5" cy="5" r="3" fill="#C9A84C"/>
+    <path d="M15 5 L5 15" stroke="#C9A84C" stroke-width="0.5" opacity="0.5"/>
+    <path d="M25 5 L5 25" stroke="#C9A84C" stroke-width="0.5" opacity="0.5"/>
+    <circle cx="40" cy="5" r="2" fill="#C9A84C" opacity="0.5"/>
+    <circle cx="5" cy="40" r="2" fill="#C9A84C" opacity="0.5"/>
+  </svg>
+</div>
+<div class="corner-ornament co-tr">
+  <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M5 5 L5 40 M5 5 L40 5" stroke="#C9A84C" stroke-width="2"/>
+    <path d="M5 5 Q30 5 30 30" stroke="#C9A84C" stroke-width="1" stroke-dasharray="3,3"/>
+    <circle cx="5" cy="5" r="3" fill="#C9A84C"/>
+    <circle cx="40" cy="5" r="2" fill="#C9A84C" opacity="0.5"/>
+    <circle cx="5" cy="40" r="2" fill="#C9A84C" opacity="0.5"/>
+  </svg>
+</div>
+<div class="corner-ornament co-bl">
+  <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M5 5 L5 40 M5 5 L40 5" stroke="#C9A84C" stroke-width="2"/>
+    <path d="M5 5 Q30 5 30 30" stroke="#C9A84C" stroke-width="1" stroke-dasharray="3,3"/>
+    <circle cx="5" cy="5" r="3" fill="#C9A84C"/>
+    <circle cx="40" cy="5" r="2" fill="#C9A84C" opacity="0.5"/>
+    <circle cx="5" cy="40" r="2" fill="#C9A84C" opacity="0.5"/>
+  </svg>
+</div>
+<div class="corner-ornament co-br">
+  <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M5 5 L5 40 M5 5 L40 5" stroke="#C9A84C" stroke-width="2"/>
+    <path d="M5 5 Q30 5 30 30" stroke="#C9A84C" stroke-width="1" stroke-dasharray="3,3"/>
+    <circle cx="5" cy="5" r="3" fill="#C9A84C"/>
+    <circle cx="40" cy="5" r="2" fill="#C9A84C" opacity="0.5"/>
+    <circle cx="5" cy="40" r="2" fill="#C9A84C" opacity="0.5"/>
+  </svg>
+</div>
+
+<audio id="audioPlayer" loop preload="auto">
+  <source src="Song/Kembali Suci.mp3" type="audio/mpeg">
+  <source src="Song/Kembali Suci.mp3" type="audio/mp3">
+  Your browser does not support the audio element.
+</audio>
+
+<!-- Audio loading indicator -->
+<div id="audioLoading" class="audio-loading">Memuat lagu...</div>
+
+<!-- ===== MUSIC TOGGLE BUTTON ===== -->
+<button id="music-btn" onclick="toggleMusic()" title="Musik On/Off" aria-label="Toggle musik">
+  <!-- Icon: musical note (shown when paused) -->
+  <svg id="icon-play" class="icon-note" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="display:block">
+    <path d="M9 3v10.55A4 4 0 1 0 11 17V7h4V3H9z"/>
+  </svg>
+  <!-- Icon: pause (shown when playing) -->
+  <svg id="icon-pause" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="display:none">
+    <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+  </svg>
+</button>
+<div id="music-label">Musik: Mati</div>
+
+<!-- ===== PAGE 1: MASUK ===== -->
+<div class="page" id="page-masuk">
+  <div class="lantern-row">
+    <div class="lantern"></div>
+    <div class="lantern" style="height:55px;width:35px;animation-delay:0.5s"></div>
+    <div class="lantern"></div>
+    <div class="lantern" style="height:50px;animation-delay:1s"></div>
+    <div class="lantern"></div>
+  </div>
+
+  <p class="arabic-title">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ</p>
+
+  <div class="ornament-line"><div class="diamond"></div></div>
+
+  <h1 class="main-title">Selamat Hari Raya</h1>
+  <h1 class="main-title" style="color:var(--gold); font-size:clamp(1.5rem,4.5vw,2.8rem)">Idul Fitri</h1>
+  <p class="sub-title">1 Syawal 1446 Hijriah</p>
+
+  <div class="ornament-line"><div class="diamond"></div></div>
+
+  <button class="btn-masuk" onclick="goToPage('page-depan')">
+    ✦ Buka Ucapan ✦
+  </button>
+</div>
+
+<!-- ===== PAGE 2: DEPAN ===== -->
+<div class="page hidden" id="page-depan">
+  <div class="mosque-silhouette">
+    <svg class="mosque-svg" viewBox="0 0 600 200" xmlns="http://www.w3.org/2000/svg" fill="#C9A84C">
+      <ellipse cx="300" cy="80" rx="70" ry="70" />
+      <rect x="230" y="80" width="140" height="90"/>
+      <ellipse cx="170" cy="100" rx="45" ry="45"/>
+      <rect x="125" y="100" width="90" height="70"/>
+      <ellipse cx="430" cy="100" rx="45" ry="45"/>
+      <rect x="385" y="100" width="90" height="70"/>
+      <rect x="90" y="50" width="18" height="120"/>
+      <ellipse cx="99" cy="50" rx="9" ry="15"/>
+      <rect x="492" y="50" width="18" height="120"/>
+      <ellipse cx="501" cy="50" rx="9" ry="15"/>
+      <rect x="150" y="80" width="12" height="90"/>
+      <ellipse cx="156" cy="80" rx="6" ry="10"/>
+      <rect x="438" y="80" width="12" height="90"/>
+      <ellipse cx="444" cy="80" rx="6" ry="10"/>
+      <rect x="80" y="165" width="440" height="15"/>
+      <path d="M280 170 Q300 145 320 170" fill="#0D3B2E"/>
+      <path d="M143 160 Q156 142 169 160" fill="#0D3B2E"/>
+      <path d="M431 160 Q444 142 457 160" fill="#0D3B2E"/>
+    </svg>
+  </div>
+
+  <div class="depan-content">
+    <p class="hijri-year">~ 1 Syawal 1447 H ~</p>
+    <p class="greeting-arabic">تَقَبَّلَ اللّٰهُ مِنَّا وَمِنْكُمْ</p>
+    <h2 class="greeting-latin">Minal Aidin Wal Faizin</h2>
+    <h2 class="greeting-latin">Mohon maaf lahir dan batin</h2>
+
+    <div class="ornament-line" style="max-width:350px;margin:15px auto"><div class="diamond"></div></div>
+
+    <p class="depan-desc">
+      Saya secara pribadi memohon maaf lahir dan batin. 
+      Saya menyadari ada kata-kata yang mungkin sempat melukai, 
+      serta sikap yang meninggalkan bekas luka di hati. 
+      Mari kita buka lembaran baru yang lebih putih, lebih bersih, dan lebih bermakna ke depannya.
+      Semoga Allah SWT menerima amal ibadah kita, mempertemukan kita kembali di bulan Ramadhan
+      yang akan datang. <em>Aamiin Ya Rabbal 'Alamiin.</em>
+    </p>
+
+    <button class="btn-kirim-ucapan" onclick="goToPage('page-ucapan')">
+      Kirim Ucapan via WhatsApp
+    </button>
+  </div>
+</div>
+
+<!-- ===== PAGE 3: UCAPAN ===== -->
+<div class="page hidden" id="page-ucapan">
+  <div class="ucapan-container">
+    <p class="form-title">Kirim Ucapan Hari Raya</p>
+    <p class="form-sub">عِيْدٌ مُبَارَكٌ</p>
+
+    <div class="ornament-line" style="max-width:100%;margin-bottom:25px"><div class="diamond"></div></div>
+
+    <!-- Info Nomor Penerima (Fixed) -->
+    <div class="wa-fixed-number">
+      <svg class="wa-icon-sm" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+      </svg>
+      <div>
+        <span class="wa-fixed-label">Pesan akan dikirim ke</span>
+        <span class="wa-fixed-value">Wijaya</span>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Nama Pengirim</label>
+      <input type="text" id="namaPengirim" placeholder="Nama kamu..." />
+    </div>
+
+    <div class="form-group">
+      <label>Pesan Ucapan</label>
+      <textarea id="pesanUcapan" placeholder="Tulis ucapan tulus dari hatimu..."></textarea>
+    </div>
+
+    <button class="btn-send" onclick="kirimWhatsApp()">
+      <svg class="wa-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+      </svg>
+      Kirim via WhatsApp
+    </button>
+  </div>
+</div>
+
+<script>
+  // Nomor WA penerima yang sudah di-hardcode
+  const NOMOR_PENERIMA = '6287714143554';
+
+
+  const audioPlayer = document.getElementById('audioPlayer');
+  let musicPlaying = false;
+  let musicStarted = false;
+  let audioLoaded = false;
+
+  // Check if audio can play
+  audioPlayer.addEventListener('canplaythrough', function() {
+    audioLoaded = true;
+    const loadingDiv = document.getElementById('audioLoading');
+    loadingDiv.classList.remove('show');
+  });
+
+  audioPlayer.addEventListener('error', function(e) {
+    console.error('Error loading audio file:', e);
+    const loadingDiv = document.getElementById('audioLoading');
+    loadingDiv.textContent = 'Lagu tidak ditemukan!';
+    loadingDiv.style.background = 'rgba(201, 84, 76, 0.8)';
+  });
+
+  // Preload audio
+  audioPlayer.load();
+
+  function startMusic() {
+    if (!audioLoaded) {
+      const loadingDiv = document.getElementById('audioLoading');
+      loadingDiv.classList.add('show');
+      loadingDiv.textContent = 'Memuat lagu...';
+      
+      // Try to start anyway, will play when loaded
+      audioPlayer.play().catch(e => {
+        console.log('Play failed, waiting for load:', e);
+      });
+      
+      audioPlayer.addEventListener('canplaythrough', function onCanPlay() {
+        audioPlayer.removeEventListener('canplaythrough', onCanPlay);
+        if (musicPlaying) {
+          audioPlayer.play().catch(e => console.log('Auto-play blocked:', e));
+        }
+        loadingDiv.classList.remove('show');
+      });
+      
+      musicPlaying = true;
+      musicStarted = true;
+      updateMusicUI();
+      return;
+    }
+    
+    musicPlaying = true;
+    musicStarted = true;
+    
+    audioPlayer.play().catch(e => {
+      console.log('Autoplay prevented:', e);
+      // User interaction already happened when clicking button
+    });
+    
+    updateMusicUI();
+  }
+
+  function stopMusic() {
+    musicPlaying = false;
+    audioPlayer.pause();
+    updateMusicUI();
+  }
+
+  function toggleMusic() {
+    if (!musicPlaying) {
+      startMusic();
+    } else {
+      stopMusic();
+    }
+  }
+
+  function updateMusicUI() {
+    const btn = document.getElementById('music-btn');
+    const label = document.getElementById('music-label');
+    const iconPlay = document.getElementById('icon-play');
+    const iconPause = document.getElementById('icon-pause');
+
+    if (musicPlaying) {
+      btn.classList.add('playing');
+      iconPlay.style.display = 'none';
+      iconPause.style.display = 'block';
+      label.textContent = 'Musik: Hidup';
+    } else {
+      btn.classList.remove('playing');
+      iconPlay.style.display = 'block';
+      iconPause.style.display = 'none';
+      label.textContent = 'Musik: Mati';
+    }
+  }
+
+  // === Generate Stars ===
+  const starsContainer = document.getElementById('starsContainer');
+  for (let i = 0; i < 120; i++) {
+    const star = document.createElement('div');
+    star.className = 'star';
+    star.style.left = Math.random() * 100 + '%';
+    star.style.top = Math.random() * 100 + '%';
+    star.style.setProperty('--dur', (1.5 + Math.random() * 3) + 's');
+    star.style.animationDelay = Math.random() * 3 + 's';
+    star.style.width = star.style.height = (1 + Math.random() * 2.5) + 'px';
+    starsContainer.appendChild(star);
+  }
+
+  // === Floating Particles ===
+  const colors = ['#C9A84C', '#F0D080', '#2E8B57', '#FFF8DC'];
+  for (let i = 0; i < 25; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.left = Math.random() * 100 + '%';
+    p.style.width = p.style.height = (3 + Math.random() * 5) + 'px';
+    p.style.background = colors[Math.floor(Math.random() * colors.length)];
+    p.style.setProperty('--dur2', (8 + Math.random() * 12) + 's');
+    p.style.animationDelay = Math.random() * 10 + 's';
+    document.body.appendChild(p);
+  }
+
+  // === Page Transitions ===
+  function goToPage(pageId) {
+    document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
+    const target = document.getElementById(pageId);
+    target.classList.remove('hidden');
+    if (pageId === 'page-ucapan') {
+      target.scrollTop = 0;
+    }
+    // Auto-play musik saat buka halaman (hanya pertama kali)
+    if ((pageId === 'page-depan' || pageId === 'page-ucapan') && !musicStarted) {
+      startMusic();
+    }
+  }
+
+  // === WhatsApp Send ===
+  function kirimWhatsApp() {
+    const pengirim = document.getElementById('namaPengirim').value.trim();
+    const pesan = document.getElementById('pesanUcapan').value.trim();
+
+    if (!pengirim) { alert('Mohon isi nama pengirim terlebih dahulu.'); return; }
+    if (!pesan) { alert('Mohon isi pesan ucapan terlebih dahulu.'); return; }
+
+    const fullPesan = `Assalamu'alaikum\n\n${pesan}\n\n— Salam hangat dari ${pengirim}`;
+    const encoded = encodeURIComponent(fullPesan);
+    const waUrl = `https://wa.me/${NOMOR_PENERIMA}?text=${encoded}`;
+
+    window.open(waUrl, '_blank');
+  }
+
+  // Keyboard shortcut: Enter on button
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      const activePage = document.querySelector('.page:not(.hidden)');
+      if (activePage && activePage.id === 'page-masuk') goToPage('page-depan');
+    }
+  });
+</script>
+</body>
+</html>
